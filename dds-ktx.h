@@ -1096,6 +1096,8 @@ void ddsktx_get_sub(const ddsktx_texture_info* tc, ddsktx_sub_data* sub_data,
     const ddsktx__block_info* binfo = &k__block_info[format];
     const int bpp          = binfo->bpp;
     const int block_size   = binfo->block_size;
+    const int block_width  = binfo->block_width;
+    const int block_height = binfo->block_height;
     const int min_block_x  = binfo->min_block_x;
     const int min_block_y  = binfo->min_block_y;
 
@@ -1125,10 +1127,10 @@ void ddsktx_get_sub(const ddsktx_texture_info* tc, ddsktx_sub_data* sub_data,
                     int row_bytes, mip_size;
                     
                     if (format < _DDSKTX_FORMAT_COMPRESSED) {
-                        int num_blocks_wide = width > 0 ? ddsktx__max(1, (width + 3)/4) : 0;
+                        int num_blocks_wide = width > 0 ? ddsktx__max(1, (width + block_width - 1)/block_width) : 0;
                         num_blocks_wide = ddsktx__max(min_block_x, num_blocks_wide);
 
-                        int num_blocks_high = height > 0 ? ddsktx__max(1, (height + 3)/4) : 0;
+                        int num_blocks_high = height > 0 ? ddsktx__max(1, (height + block_height - 1)/block_height) : 0;
                         num_blocks_high = ddsktx__max(min_block_y, num_blocks_high);
 
                         row_bytes = num_blocks_wide * block_size;
@@ -1174,10 +1176,10 @@ void ddsktx_get_sub(const ddsktx_texture_info* tc, ddsktx_sub_data* sub_data,
             int row_bytes, mip_size;
 
             if (format < _DDSKTX_FORMAT_COMPRESSED) {
-                int num_blocks_wide = width > 0 ? ddsktx__max(1, (width + 3)/4) : 0;
+                int num_blocks_wide = width > 0 ? ddsktx__max(1, (width + block_width - 1)/block_width) : 0;
                 num_blocks_wide = ddsktx__max(min_block_x, num_blocks_wide);
 
-                int num_blocks_high = height > 0 ? ddsktx__max(1, (height + 3)/4) : 0;
+                int num_blocks_high = height > 0 ? ddsktx__max(1, (height + block_height - 1)/block_height) : 0;
                 num_blocks_high = ddsktx__max(min_block_y, num_blocks_high);
 
                 row_bytes = num_blocks_wide * block_size;
